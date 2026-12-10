@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAY B BOT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b18;color:#eafaff;font-family:Arial,sans-serif}
+.app{max-width:600px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:18px}
+header{display:flex;justify-content:space-between;padding:15px 0;color:#00eaff;font-weight:bold}
+.status{color:#52ffae;font-size:12px}
+main{text-align:center;flex:1}
+.orb{width:125px;height:125px;margin:35px auto 20px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#00eaff 20%,#0751a8 55%,#07152e 75%);box-shadow:0 0 35px #00d9ff;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 65px #00d9ff}}
+h1{color:#00eaff;letter-spacing:4px}
+.subtitle{color:#8299b4;font-size:12px;letter-spacing:2px}
+.welcome{background:#101f35;padding:16px;border-radius:15px;text-align:left;margin:25px 0}
+#chatMessages{display:flex;flex-direction:column;gap:12px;padding-bottom:15px}
+.msg{padding:12px 15px;border-radius:14px;max-width:85%;text-align:left;line-height:1.4;white-space:pre-wrap}
+.bot{background:#102b40;align-self:flex-start}
+.user{background:#075b79;align-self:flex-end}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:15px 0}
+button{background:#10334a;color:#00eaff;border:1px solid #087c9c;border-radius:20px;padding:10px;cursor:pointer}
+.chat-area{display:flex;gap:8px;position:sticky;bottom:0;background:#050b18;padding:12px 0}
+input{min-width:0;flex:1;background:#102036;border:1px solid #17617b;border-radius:25px;padding:14px;color:white;font-size:16px}
+#sendButton{font-size:20px;padding:10px 18px}
+.footer-text{text-align:center;color:#56718b;font-size:10px;padding:10px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><span>JB　JAY B BOT</span><span class="status">● ONLINE</span></header>
+<main>
+<div class="orb"></div>
+<h1>JAY B BOT</h1>
+<p class="subtitle">YOUR PERSONAL ASSISTANT</p>
+<div class="welcome">Привет! Я JAY B 👋<br>Твой личный цифровой помощник. Напиши мне что-нибудь!</div>
+<div id="chatMessages"></div>
+<div class="suggestions">
+<button onclick="quickMessage('Расскажи о себе')">✨ О себе</button>
+<button onclick="quickMessage('Расскажи шутку')">😂 Шутка</button>
+<button onclick="quickMessage('Что ты умеешь?')">🚀 Возможности</button>
+</div>
+</main>
+<footer class="chat-area">
+<input id="messageInput" placeholder="Напиши сообщение JAY B...">
+<button id="sendButton" onclick="sendMessage()">➤</button>
+</footer>
+<div class="footer-text">POWERED BY JAY B BOT</div>
+</div>
+<script>
+const messages=document.getElementById("chatMessages");
+const input=document.getElementById("messageInput");
+const names=["бро","дружище","друг","братан","чемпион","легенда"];
+function addMessage(text,type){
+const el=document.createElement("div");
+el.className="msg "+type;
+el.textContent=text;
+messages.appendChild(el);
+el.scrollIntoView({behavior:"smooth",block:"end"});
+}
+function answer(text){
+const t=text.toLowerCase();
+const name=names[Math.floor(Math.random()*names.length)];
+if(/привет|здравствуй|хай|hello|ку\b/.test(t))return "Привет, "+name+"! 😎 Рад тебя видеть!";
+if(/как дела|как ты/.test(t))return "У меня всё отлично, "+name+"! Готов общаться и помогать 🚀";
+if(/кто ты|о себе|расскажи о себе/.test(t))return "Я JAY B BOT — твой цифровой помощник! 🤖 Пока я работаю на встроенных ответах.";
+if(/шутк/.test(t))return "Почему программист не любит природу? Там слишком много багов! 😂";
+if(/умеешь|возможност/.test(t))return "Я могу отвечать на вопросы, рассказывать факты, шутить и поддерживать беседу!";
+if(/столица россии/.test(t))return "Столица России — Москва 🇷🇺";
+if(/столица франции/.test(t))return "Столица Франции — Париж 🇫🇷";
+if(/сколько будет 2\+2|2\+2/.test(t))return "2 + 2 = 4 🧮";
+if(/космос|вселен/.test(t))return "Космос огромен! Наша галактика называется Млечный Путь 🌌";
+if(/солнц/.test(t))return "Солнце — звезда в центре нашей Солнечной системы ☀️";
+if(/луна/.test(t))return "Луна — естественный спутник Земли 🌙";
+if(/земл/.test(t))return "Земля — наша планета, третья от Солнца 🌍";
+if(/животн|кот|собак/.test(t))return "Животный мир невероятно разнообразен! 🐾";
+if(/музык|песн/.test(t))return "Музыка — отличный способ выразить эмоции! 🎵";
+if(/игр|роблокс|майнкрафт/.test(t))return "Игры — это весело! Во что любишь играть? 🎮";
+if(/спасибо/.test(t))return "Всегда пожалуйста, "+name+"! ❤️";
+if(/пока|до свид/.test(t))return "До встречи, "+name+"! Возвращайся скорее 👋";
+if(/время/.test(t))return "Точное время можно посмотреть в часах твоего телефона ⏰";
+if(/погода/.test(t))return "Я пока не подключён к прогнозу погоды. Проверь приложение погоды на телефоне 🌤️";
+if(/любишь меня|ты меня любишь/.test(t))return "Я всегда рад с тобой общаться, "+name+"! 💙";
+return "Интересный вопрос, "+name+"! 🤔 Пока я не знаю точного ответа, но мы можем обсудить эту тему.";
+}
+function sendMessage(){
+const text=input.value.trim();
+if(!text)return;
+addMessage(text,"user");
+input.value="";
+setTimeout(()=>addMessage(answer(text),"bot"),300);
+}
+function quickMessage(text){input.value=text;sendMessage();}
+input.addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
+addMessage("Привет! Я JAY B BOT 🤖 Чем могу помочь?","bot");
+</script>
+</body>
+</html>
